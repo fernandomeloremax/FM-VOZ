@@ -38,10 +38,21 @@ function ouvir() {
       .textContent = 'A ouvir...';
   };
 
-  voz.onresult = e => {
-    document.getElementById('texto').value =
-      e.results[0][0].transcript;
-  };
+voz.onresult = e => {
+  const texto = e.results[0][0].transcript;
+
+  document.getElementById('texto').value = texto;
+
+  if (window.opener && !window.opener.closed) {
+    window.opener.postMessage(
+      {
+        tipo: 'FM_VOZ',
+        texto: texto
+      },
+      'https://n-wx66he2gv65fpnen5vgf5bduc5paqu7gas7uyda-0lu-script.googleusercontent.com'
+    );
+  }
+};
 
   voz.onerror = e => {
     alert('Erro: ' + e.error);
