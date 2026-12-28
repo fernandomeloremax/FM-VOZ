@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<title>FM CRM - Teste de Voz</title>
+</head>
+
+<body style="background:#071b24;color:#d8b979;
+font-family:Arial;text-align:center;padding:50px;">
+
+<h1>FM | Assistente de Voz</h1>
+
+<button onclick="ouvir()"
+style="padding:20px;font-size:20px;cursor:pointer;">
+🎙 Ativar microfone
+</button>
+
+<p id="estado">Pronto para ouvir</p>
+
+<textarea id="texto" rows="6"
+style="width:90%;font-size:20px;"></textarea>
+
+<script>
+function ouvir() {
+  const R = window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+  if (!R) {
+    alert('Reconhecimento de voz indisponível.');
+    return;
+  }
+
+  const voz = new R();
+  voz.lang = 'pt-PT';
+
+  voz.onstart = () => {
+    document.getElementById('estado')
+      .textContent = 'A ouvir...';
+  };
+
+  voz.onresult = e => {
+    document.getElementById('texto').value =
+      e.results[0][0].transcript;
+  };
+
+  voz.onerror = e => {
+    alert('Erro: ' + e.error);
+  };
+
+  voz.onend = () => {
+    document.getElementById('estado')
+      .textContent = 'Microfone desligado';
+  };
+
+  voz.start();
+}
+</script>
+
+</body>
+</html>
